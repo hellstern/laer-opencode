@@ -7,6 +7,8 @@ OpenCode har to indbyggede hovedagenter, som du kan skifte imellem:
 | **Build** | Standardagenten. Den læser, skriver og retter filer og kan køre kommandoer | Du ved, hvad du vil have, og agenten skal udføre det |
 | **Plan** | Undersøger opgaven og foreslår en fremgangsmåde, før der bliver gjort noget | Opgaven er stor eller uklar, og du vil gennemgå fremgangsmåden først |
 
+![Agentmenuen i OpenCode er åben ved tekstfeltet med valgene Build og Plan. Build er valgt. Ved siden af ses modelvælgeren med DeepSeek V4.1 Flash Free, og under tekstfeltet projektet case-lyngholt.](../billeder/agentmenu-build-plan.png)
+
 Du vælger agent i menuen ved tekstfeltet. Det står hele tiden, hvilken agent der er aktiv.
 
 ## Plan er et værktøj til at gennemgå fremgangsmåden
