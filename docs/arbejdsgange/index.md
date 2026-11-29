@@ -7,7 +7,7 @@ I del 2 lærte du at give agenten én opgave ad gangen og skrev alle regler i op
 | [Plan og Build](plan-og-build.md) | At lade agenten planlægge casens samlede handlingsliste | 35 min |
 | [Faste instruktioner med AGENTS.md](agents-md.md) | At give agenten faste regler for et projekt | 20 min |
 | [Hjælpeagenter](hjaelpeagenter.md) | Hvordan en agent kan dele arbejdet med andre agenter | 20 min |
-| [Tre agenter, ét team](agentteam.md) | At køre, læse og ændre et færdigt team af tre agenter | 45 min |
+| [Tre agenter, ét team](agentteam.md) | At køre, læse og ændre et færdigt team af tre agenter. Kursusmappen er [agent-eksempler.zip](../filer/agent-eksempler.zip) | 45 min |
 | [Skill eller agent?](skill-eller-agent.md) | Hvornår du bruger en skill, hvornår du bruger en agent, og hvordan de arbejder sammen | 20 min |
 | [Tekst i filer er ikke ordrer](kilder-og-instruktioner.md) | At kontrollere kilder og opdage instruktioner i dokumenter | 25 min |
 

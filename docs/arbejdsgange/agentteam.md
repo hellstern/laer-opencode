@@ -4,6 +4,13 @@ På siden [Hjælpeagenter](hjaelpeagenter.md) så du, at en hovedagent kan sende
 
 ![Tre agenter, ét team. Du giver projektlederen opgaven. Projektlederen sender en opgave til researcher, som finder fakta med kilder. Projektlederen gemmer et udkast i mappen, sender det til redaktøren, som giver feedback, retter udkastet og svarer dig. Projektlederen må skrive filer og starte hjælpere, men ikke gå på nettet. Researcher må gå på nettet, men ikke skrive filer. Redaktøren må kun læse.](../billeder/tre-agenter.svg)
 
+!!! abstract "Det skal du bruge: kursusmappen agent-eksempler.zip"
+    Alle øvelser på denne side bruger den samme mappe med de tre agenter.
+
+    [Hent agent-eksempler.zip](../filer/agent-eksempler.zip){ .md-button .md-button--primary }
+
+    Pak den ud, og åbn mappen `agent-eksempler` som projekt i OpenCode. Se [Hent teamet](#hent-teamet) herunder.
+
 !!! warning "Om dine data"
     Researcher henter websider, og de gratis modeller kører på servere uden for EU. Brug kun opgaver uden personoplysninger og fortrolige data. Se [Modeller og dine data](../start/modeller-og-data.md).
 
@@ -95,6 +102,44 @@ Du er redaktør. Du giver feedback, men du retter ikke selv i teksten.
 | `model` | Valgfrit. Udelades feltet, bruger agenten den model, du har valgt |
 | `permissions` | Hvad agenten må. `effect` er `allow` (må) eller `deny` (må ikke) |
 
+### Hovedagent eller hjælper? Se på linjen `mode`
+
+Du kan se det på én linje øverst i filen, mellem de to `---`:
+
+<div class="grid cards" markdown>
+
+-   **Hovedagent**
+
+    ```markdown
+    ---
+    description: Planlægger og uddelegerer
+    mode: primary
+    ---
+    ```
+
+    Den, **du** taler med. Den står i agentmenuen ved tekstfeltet, hvor du vælger den. Eksempel: `projektleder.md`.
+
+-   **Hjælper (subagent)**
+
+    ```markdown
+    ---
+    description: Finder fakta med kilder
+    mode: subagent
+    ---
+    ```
+
+    Den, **hovedagenten** sender opgaver til. Den står ikke i agentmenuen. Du kan kalde den selv ved at skrive `@` og navnet, fx `@researcher`. Eksempel: `researcher.md` og `redaktoer.md`.
+
+</div>
+
+| Står der... | Så er agenten | Vises i agentmenuen? |
+| --- | --- | --- |
+| `mode: primary` | Hovedagent | Ja |
+| `mode: subagent` | Hjælper | Nej. Kaldes af hovedagenten eller med `@navn` |
+| `mode: all`, eller ingen `mode`-linje | Begge dele | Ja, og den kan også kaldes som hjælper |
+
+Navnet på agenten er filnavnet uden `.md`. Filen `faktatjekker.md` hedder altså `faktatjekker`.
+
 De vigtigste handlinger i `permissions`:
 
 | Handling | Betyder |
@@ -142,6 +187,9 @@ Instruktionerne er skrevet som almindelig dansk tekst, præcis som du ville skri
 ## Byg din egen hjælper: en faktatjekker
 
 Et svar med kilder er ikke rigtigt, før nogen har åbnet kilderne. Nu skal en agent gøre det.
+
+!!! info "Her er skabelonen"
+    Skabelonen står i øvelsen herunder, i den grå boks, der starter med `---`. Hold musen over boksen, og klik på kopiknappen i øverste højre hjørne. Sæt teksten ind i en ny fil, og gem den som `faktatjekker.md` i mappen `agent-eksempler/.opencode/agents`, ved siden af de tre andre agenter. Linjen `mode: subagent` gør den til en hjælper.
 
 !!! example "Øvelse"
     1. Opret filen `faktatjekker.md` i `.opencode/agents`. Start med skabelonen herunder.
