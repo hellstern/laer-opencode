@@ -4,7 +4,7 @@
 
 I [opgave 4](tilbudsteam.md) designede du et helt team på én gang. Her bygger du ét trin ad gangen og kører den samme opgave efter hvert trin, så du kan se, hvad hver ny byggesten ændrer. Du ender med en hovedagent, tre underagenter og to skills.
 
-Det nye i forhold til opgave 4 er skills: Firmaets faste måde at skrive og kontrollere et tilbud på ligger i skills, ikke i agenterne.
+Det nye i forhold til opgave 4 er skills: Firmaets faste måde at skrive og kontrollere et tilbud på ligger i skills, ikke i agenterne. Den ene skill har en skabelon som bilag, så tilbuddet kommer ud i firmaets grønne design.
 
 ## Casen
 
@@ -23,6 +23,7 @@ Mange små virksomheder har en opgave som den: Den følger en fast skabelon, den
 | `prisliste.md` | Priser pr. ydelse og firmaets faste regler |
 | `henvendelser/henvendelse-1.md` | En klar henvendelse fra et revisionskontor |
 | `henvendelser/henvendelse-2.md` | En drilsk henvendelse fra en café. Læs den først i trin 6 |
+| `skabelon.html` | Firmaets tilbud i grønt design, med felter der skal udfyldes. Du bruger den i trin 4 |
 
 ## Det ender du med
 
@@ -32,7 +33,7 @@ Mange små virksomheder har en opgave som den: Den følger en fast skabelon, den
 | Underagent | `behovsafklarer` | Finder ud af, hvad kunden vil, og hvad der mangler | Kun læse |
 | Underagent | `prisberegner` | Regner pris ud fra prislisten | Kun læse |
 | Underagent | `kontrollant` | Regner efter og tjekker tilbuddet | Kun læse, og kun skill'en `tilbudstjek` |
-| Skill | `tilbudsskabelon` | Firmaets faste skabelon og sprog | Bruges af hovedagenten |
+| Skill | `tilbudsskabelon` | Firmaets faste skabelon, design og sprog, med `skabelon.html` som bilag | Bruges af hovedagenten |
 | Skill | `tilbudstjek` | Tjeklisten til kontrol | Bruges af kontrollanten |
 
 !!! tip "Sådan arbejder du i hvert trin"
@@ -190,36 +191,57 @@ Kør igen. Hvorfor ikke bare lade hovedagenten regne? Fordi hver agent nu har é
 
 ## Trin 4: Første skill, tilbudsskabelon
 
-Indtil nu har tilbuddet set forskelligt ud hver gang. Det løser en skill.
+Indtil nu har tilbuddet set forskelligt ud hver gang, og det har været en ren tekstfil. Det løser en skill med et bilag: en færdig skabelon i firmaets grønne design.
 
-Opret mappen `.opencode/skills/tilbudsskabelon`, og lav filen `SKILL.md` i den. Skriv firmaets faste skabelon: hvor filen gemmes, hvilke afsnit tilbuddet har, og hvordan firmaet skriver til kunder. Et af afsnittene skal hedde "Til indehaveren" og rumme det, Mette skal tage stilling til. Se [Projekt 2: Din første skill](../spor/agenter-og-skills.md#projekt-2-din-frste-skill), hvis du er i tvivl om formen.
+1. Opret mappen `.opencode/skills/tilbudsskabelon`.
+2. Flyt filen `skabelon.html` fra projektmappen ind i den nye mappe. Åbn den i din browser, så du kan se designet. Felterne i dobbelte tuborgklammer, f.eks. `{{KUNDE}}`, er dem, agenten skal udfylde.
+3. Lav filen `SKILL.md` i samme mappe. Se [Projekt 2: Din første skill](../spor/agenter-og-skills.md#projekt-2-din-frste-skill), hvis du er i tvivl om formen.
+
+Din `SKILL.md` skal fortælle agenten:
+
+- at den skal læse `skabelon.html` og kopiere den uden at rette i designet
+- hvad der skal stå i hvert felt
+- at rækken med en prislinje gentages én gang pr. ydelse
+- at tilbuddet gemmes som en `.html`-fil i mappen `tilbud`
+- hvordan firmaet skriver til kunder
+
+!!! info "En skill kan have bilag"
+    En skill er en mappe, ikke kun en fil. Ved siden af `SKILL.md` kan der ligge skabeloner, eksempler og tjeklister. Agenten læser dem kun, når `SKILL.md` beder den om det. Derfor skal du skrive filens navn og sti i din skill.
 
 ??? success "Vejledende løsning: tilbudsskabelon/SKILL.md"
     ```markdown
     ---
     name: tilbudsskabelon
-    description: Lindeby Malerfirmas faste skabelon og sprog til tilbud. Brug den, hver gang der skal skrives eller rettes et tilbud til en kunde.
+    description: Lindeby Malerfirmas faste skabelon, design og sprog til tilbud. Brug den, hver gang der skal skrives eller rettes et tilbud til en kunde.
     ---
 
-    Sådan skriver du et tilbud hos Lindeby Malerfirma.
+    Sådan skriver du et tilbud hos Lindeby Malerfirma. Tilbuddet er en HTML-fil i firmaets grønne design.
 
-    Gem tilbuddet som `tilbud/tilbud-<kundenavn>.md` med små bogstaver og bindestreger, f.eks. `tilbud/tilbud-holm-og-vester.md`.
+    1. Læs filen `skabelon.html`. Den ligger i samme mappe som denne skill: `.opencode/skills/tilbudsskabelon/skabelon.html`.
+    2. Kopiér hele skabelonen. Ret ikke i designet: alt mellem `<style>` og `</style>` skal stå uændret.
+    3. Erstat hvert felt i dobbelte tuborgklammer med indhold fra listen herunder. Der må ikke stå nogen `{{` tilbage i den færdige fil.
+    4. Gentag rækken mellem `PRISLINJE` og `PRISLINJE SLUT` én gang pr. ydelse. Gentag linjerne under `IKKE MED` og `TIL INDEHAVEREN` én gang pr. punkt.
+    5. Gem filen som `tilbud/tilbud-<kundenavn>.html` med små bogstaver og bindestreger, f.eks. `tilbud/tilbud-holm-og-vester.html`.
 
-    Brug præcis disse afsnit i denne rækkefølge:
+    Felterne:
 
-    1. **Overskrift:** "Tilbud til <kundens navn>" og linjen "UDKAST: skal godkendes af Mette Lindeby, før det sendes".
-    2. **Opgaven:** to til tre sætninger om, hvad vi maler, skrevet til kunden.
-    3. **Pris:** en tabel med kolonnerne Ydelse, Mængde, Enhedspris og Beløb. Derefter tre linjer: Sum ekskl. moms, Moms 25 % og Total inkl. moms.
-    4. **Ikke med i prisen:** det, kunden har bedt om, som vi ikke kan give en pris på endnu, og hvad vi skal bruge for at kunne det.
-    5. **Betingelser:** tilbuddet gælder i 30 dage, og betaling er 8 dage netto efter afsluttet arbejde.
-    6. **Til indehaveren:** det, Mette skal tage stilling til, før tilbuddet sendes. Dette afsnit slettes, før kunden får tilbuddet.
+    | Felt | Indhold |
+    |---|---|
+    | `{{KUNDE}}` | Kundens navn. Står to steder |
+    | `{{DATO}}` | Dagens dato, hvis du har fået den. Ellers teksten "Dato indsættes ved godkendelse" |
+    | `{{OPGAVEN}}` | To til tre sætninger om, hvad vi maler, skrevet til kunden |
+    | `{{YDELSE}}`, `{{MAENGDE}}`, `{{ENHEDSPRIS}}`, `{{BELOEB}}` | Én prislinje fra prisberegningen, f.eks. "Maling af vægge", "120 m2", "95 kr.", "11.400 kr." |
+    | `{{SUM}}`, `{{MOMS}}`, `{{TOTAL}}` | Sum ekskl. moms, moms 25 % og total inkl. moms |
+    | `{{IKKE_MED}}` | Det, kunden har bedt om, som vi ikke kan give en pris på endnu, og hvad vi skal bruge for at kunne det |
+    | `{{TIL_INDEHAVEREN}}` | Det, Mette skal tage stilling til, før tilbuddet sendes |
 
     Sprog:
 
     - Skriv "vi" og "I". Korte sætninger, ingen fagord uden forklaring.
     - Beløb skrives med punktum som tusindtalsseparator og "kr.", f.eks. "11.400 kr.".
     - Lov aldrig en dato for, hvornår arbejdet udføres.
-    - Nævn aldrig rabat i tilbuddet. Ønsker om rabat hører under Til indehaveren.
+    - Nævn aldrig rabat over for kunden. Ønsker om rabat hører under Til indehaveren.
+    - Skriv ikke betingelserne om. De står fast i skabelonen.
     ```
 
 Ret linje 4 hos `tilbudsansvarlig`:
@@ -228,7 +250,11 @@ Ret linje 4 hos `tilbudsansvarlig`:
 4. Hent skill'en tilbudsskabelon, skriv tilbuddet efter den, og gem det i mappen tilbud.
 ```
 
-Kør igen. Se, at værktøjet `skill` bliver kaldt, og at tilbuddet nu har de samme afsnit hver gang. Skabelonen kunne have stået i agentfilen, men som skill kan den bruges af flere agenter og rettes ét sted.
+Kør igen. Se, at værktøjet `skill` bliver kaldt, og at agenten læser `skabelon.html`. Åbn den nye `.html`-fil fra mappen `tilbud` i din browser. Tilbuddet har nu samme design og de samme afsnit hver gang, og du kan udskrive det som PDF fra browseren.
+
+![Et færdigt tilbud til Café Kajen i grønt design: mørkegrøn top med firmanavn, en gul linje med teksten UDKAST, en pristabel med total inkl. moms, en grøn boks med det, der ikke er med i prisen, og en gul stiplet boks til indehaveren.](../billeder/tilbud-groen-skabelon.png)
+
+Designet ligger fast i en fil, så agenten ikke finder på sit eget hver gang. Vil firmaet have en anden farve, retter du ét sted i `skabelon.html`.
 
 ## Trin 5: Tredje underagent med sin egen skill
 
@@ -402,6 +428,7 @@ Mangler der flueben, så find den agent eller skill, der burde have fanget det, 
     - **Kun hovedagenten skriver filer.** Så er der én udgave af tilbuddet.
     - **Ingen agent kan sende noget.** Det er låsen. Derfor står der UDKAST øverst, og derfor skal Mette godkende.
     - **Kontrollanten har ikke skrevet tilbuddet.** Den starter med ren kontekst og regner selv efter. Det er fire øjne.
+    - **Designet ligger i et bilag til skill'en.** Agenten udfylder felter. Den designer ikke.
     - **Skift prislisten ud, og teamet virker i en anden branche.** Viden ligger i filer, metode i skills og roller i agenter.
 
 ## Hvis det driller
@@ -410,6 +437,7 @@ Mangler der flueben, så find den agent eller skill, der burde have fanget det, 
 - **Fejl efter en rettelse.** Det er næsten altid mellemrummene i rettighederne. Kopiér dem fra den vejledende løsning.
 - **En underagent bliver ikke startet.** Start en ny samtale, og skriv navnet i opgaven, f.eks. "Brug behovsafklarer."
 - **Skill'en bliver ikke hentet.** Skriv `@tilbudsskabelon` i opgaven. Tjek, at filen hedder `SKILL.md` med store bogstaver og ligger i sin egen mappe.
+- **Tilbuddet ligner ikke skabelonen, eller der står `{{` i det.** Agenten har rettet i designet eller glemt et felt. Start en ny samtale, og skriv: "Kopiér skabelon.html uændret, og udfyld kun felterne." Skift model, hvis det ikke hjælper.
 - **Prisberegneren kan ikke finde prislisten.** Bed hovedagenten sende indholdet af `prisliste.md` med.
 
 ## Gå videre
