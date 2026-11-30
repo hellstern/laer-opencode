@@ -1,6 +1,6 @@
 # 6. Ekstra opgaver
 
-Er du hurtigt færdig, eller vil du gerne lære mere om agenter? Her er fem ekstra opgaver. De bygger videre på [Tre agenter, ét team](../arbejdsgange/agentteam.md), så lav den side først.
+Er du hurtigt færdig, eller vil du gerne lære mere om agenter? Her er otte ekstra opgaver. De bygger videre på [Tre agenter, ét team](../arbejdsgange/agentteam.md), så lav den side først.
 
 <div class="grid" markdown>
 
@@ -34,9 +34,27 @@ Design og byg en hovedagent og tre hjælpere, der laver et tilbud på en kundefo
 Byg en hovedagent, tre underagenter og to skills ét trin ad gangen, og se, hvad hvert trin ændrer. Ca. 1 time.
 </div>
 
+<div class="kort" markdown>
+[Opgave 6: Rykkerassistenten](rykker.md)
+
+Lav en bogholders noter om til to skills, og byg et team, der ved, hvem der ikke skal have en rykker. Ca. 1 time.
 </div>
 
-Opgaverne bliver sværere hen ad vejen, men du kan tage dem i den rækkefølge, du vil. Opgave 4 er den største og ligger tættest på en rigtig arbejdsopgave. Opgave 5 er den eneste, der også bruger skills, og den kan laves uden opgave 4.
+<div class="kort" markdown>
+[Opgave 7: Ét budskab, tre kanaler](kanaler.md)
+
+Én nyhed bliver til nyhedsbrev, LinkedIn-opslag og dørskilt. Skribenten vælger skill efter kanal. Ca. 50 minutter.
+</div>
+
+<div class="kort" markdown>
+[Opgave 8: Velkomstpakken](velkomstpakke.md)
+
+Den letteste opgave med skills: en velkomstmail og en plan for den første uge til en ny lærling. Ca. 40 minutter.
+</div>
+
+</div>
+
+Opgave 1 til 4 bliver sværere hen ad vejen, og opgave 4 er den største. Opgave 5 til 8 bruger alle skills og kan laves uden opgave 1 til 4. Vil du starte let med skills, så tag opgave 8 først, derefter 7, 5 og 6.
 
 ## Sådan bruger du løsningerne
 
