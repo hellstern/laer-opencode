@@ -1,6 +1,6 @@
 # 6. Ekstra opgaver
 
-Er du hurtigt færdig, eller vil du gerne lære mere om agenter? Her er fire ekstra opgaver. De bygger videre på [Tre agenter, ét team](../arbejdsgange/agentteam.md), så lav den side først.
+Er du hurtigt færdig, eller vil du gerne lære mere om agenter? Her er fem ekstra opgaver. De bygger videre på [Tre agenter, ét team](../arbejdsgange/agentteam.md), så lav den side først.
 
 <div class="grid" markdown>
 
@@ -28,9 +28,15 @@ Byg en agent, der sorterer mails og ikke følger instruktioner, der gemmer sig i
 Design og byg en hovedagent og tre hjælpere, der laver et tilbud på en kundeforespørgsel. Ca. 1½ time.
 </div>
 
+<div class="kort" markdown>
+[Opgave 5: Malerfirmaets tilbudsagent, med underagenter og skills](malerfirma.md)
+
+Byg en hovedagent, tre underagenter og to skills ét trin ad gangen, og se, hvad hvert trin ændrer. Ca. 1 time.
 </div>
 
-Opgaverne bliver sværere hen ad vejen, men du kan tage dem i den rækkefølge, du vil. Opgave 4 er den største og ligger tættest på en rigtig arbejdsopgave.
+</div>
+
+Opgaverne bliver sværere hen ad vejen, men du kan tage dem i den rækkefølge, du vil. Opgave 4 er den største og ligger tættest på en rigtig arbejdsopgave. Opgave 5 er den eneste, der også bruger skills, og den kan laves uden opgave 4.
 
 ## Sådan bruger du løsningerne
 
